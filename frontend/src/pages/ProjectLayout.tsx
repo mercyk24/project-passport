@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { RefreshCw } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { NavLink, Outlet, useParams } from "react-router";
+import { NavLink, Outlet, useLocation, useParams } from "react-router";
 import { get, type Project } from "../lib/api";
 import { useFormat, useLatestScan, useScan, useTitle } from "../lib/hooks";
 import { Await, Badge, Button, cn, ErrorMessage } from "../components/ui";
@@ -38,6 +39,33 @@ function ScanBar({ project }: { project: Project }) {
   );
 }
 
+/** Keeps the open section visible when the row of tabs is wider than the screen. */
+function Tabs({ project }: { project: Project }) {
+  const { t } = useTranslation();
+  const { pathname } = useLocation();
+  const row = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const tab = row.current?.querySelector<HTMLElement>("[aria-current]");
+    if (row.current && tab) row.current.scrollLeft = tab.offsetLeft - (row.current.clientWidth - tab.offsetWidth) / 2;
+  }, [pathname]);
+  return (
+    <nav ref={row} aria-label={t("nav.project")} className="relative mb-6 flex gap-1 overflow-x-auto border-b">
+      {tabs.map((tab) => (
+        <NavLink
+          key={tab}
+          to={tab ? `/projects/${project.id}/${tab}` : `/projects/${project.id}`}
+          end
+          className={({ isActive }) =>
+            cn("border-b-2 border-transparent px-3 py-2 text-sm whitespace-nowrap -outline-offset-2 hover:bg-muted", isActive && "border-primary font-semibold")
+          }
+        >
+          {t(`tabs.${tab || "overview"}`)}
+        </NavLink>
+      ))}
+    </nav>
+  );
+}
+
 export function ProjectLayout() {
   const { t } = useTranslation();
   const { id } = useParams();
@@ -53,20 +81,7 @@ export function ProjectLayout() {
             {project.archived_at && <Badge>{t("projects.archived")}</Badge>}
           </div>
           <ScanBar project={project} />
-          <nav aria-label={t("nav.project")} className="mb-6 flex gap-1 overflow-x-auto border-b">
-            {tabs.map((tab) => (
-              <NavLink
-                key={tab}
-                to={tab ? `/projects/${project.id}/${tab}` : `/projects/${project.id}`}
-                end
-                className={({ isActive }) =>
-                  cn("border-b-2 border-transparent px-3 py-2 text-sm whitespace-nowrap -outline-offset-2 hover:bg-muted", isActive && "border-primary font-semibold")
-                }
-              >
-                {t(`tabs.${tab || "overview"}`)}
-              </NavLink>
-            ))}
-          </nav>
+          <Tabs project={project} />
           <Outlet context={project} />
         </div>
       )}

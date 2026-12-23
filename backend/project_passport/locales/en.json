@@ -30,7 +30,7 @@
   "f.context": "Context", "f.decision": "Decision", "f.consequences": "Consequences", "f.workaround": "Workaround",
   "f.due": "due {date}", "f.files": "{count} files", "f.in_folder": "in `{folder}`",
   "progress.tasks": "Tasks: {done} of {total} done, {active} in progress.", "progress.issues": "Open issues: {count}.",
-  "activity.summary": "{commits} commits by {people} contributors. Last commit: {date}.",
+  "activity.summary": "Commits: {commits}. Contributors: {people}. Last commit: {date}.",
   "activity.limited": "Only the latest {commits} commits were counted.",
   "changelog.basis": "Built from the latest {count} commit messages. Merge commits are left out.",
   "next.continue_task": "Continue task: {title}", "next.start_task": "Start task: {title}", "next.fix_issue": "Resolve issue: {title}",

@@ -202,9 +202,9 @@ def _cargo(text: str, m: Manifest) -> None:
 
 
 def _go_mod(text: str, m: Manifest) -> None:
-    if found := re.search(r"^module\s+(\S+)", text, re.M):
+    if found := re.search(r"^module[ \t]+(\S+)", text, re.M):
         m.name = found.group(1)[:300]
-    if found := re.search(r"^go\s+(\S+)", text, re.M):
+    if found := re.search(r"^go[ \t]+(\S+)", text, re.M):
         m.runtime.append(("Go", found.group(1)[:20]))
     m.stack += [label for key, label in _OTHER.items() if "/" in key and f"github.com/{key}" in text]
 
@@ -216,14 +216,14 @@ def _composer(text: str, m: Manifest) -> None:
 
 
 def _gemfile(text: str, m: Manifest) -> None:
-    m.match(re.findall(r"^\s*gem\s+[\"']([\w-]+)", text, re.M), _OTHER)
+    m.match(re.findall(r"^[ \t]*gem[ \t]+[\"']([\w-]+)", text, re.M), _OTHER)
 
 
 def _pubspec(text: str, m: Manifest) -> None:
     for key in ("name", "description", "version"):
-        if found := re.search(rf"^{key}:\s*(.+)$", text, re.M):
+        if found := re.search(rf"^{key}:[ \t]*(.+)$", text, re.M):
             setattr(m, key, _text(found.group(1).strip("\"' ")))
-    if re.search(r"^\s+sdk:\s*flutter\b", text, re.M):
+    if re.search(r"^[ \t]+sdk:[ \t]*flutter\b", text, re.M):
         m.stack.append(_OTHER["flutter"])
 
 
@@ -242,7 +242,7 @@ def _csproj(text: str, m: Manifest) -> None:
 
 
 def _makefile(text: str, m: Manifest) -> None:
-    for target in re.findall(r"^([A-Za-z][\w-]*)\s*:(?!=)", text, re.M)[:40]:
+    for target in re.findall(r"^([A-Za-z][\w-]*)[ \t]*:(?!=)", text, re.M)[:40]:
         m.scripts.setdefault(target, "")
 
 

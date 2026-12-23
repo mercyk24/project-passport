@@ -201,3 +201,59 @@ def test_path_selection(make_repo, tmp_path, config):
     with pytest.raises(AppError) as error:
         find_repository(str(repo.root), limited)
     assert error.value.code == "path_not_allowed"
+
+
+@pytest.mark.parametrize(
+    ("file", "text"),
+    [
+        ("config", "[include]\n\tpath = //evil.example/share/x\n"),
+        ("config", '[core]\n\texcludesFile = "\\\\\\\\evil.example\\\\x"\n'),
+        ("objects/info/alternates", "//evil.example/share/objects\n"),
+    ],
+)
+def test_git_metadata_may_not_point_at_the_network(make_repo, config, file, text):
+    repo = make_repo()
+    with (repo.root / ".git" / file).open("a", newline="\n") as handle:
+        handle.write(text)
+    with pytest.raises(AppError) as error:
+        find_repository(str(repo.root), config)
+    assert error.value.code == "path_not_allowed"
+
+
+def test_git_file_may_not_point_at_the_network(tmp_path, config):
+    (tmp_path / ".git").write_text("gitdir: //evil.example/share/.git\n")
+    with pytest.raises(AppError) as error:
+        find_repository(str(tmp_path), config)
+    assert error.value.code == "path_not_allowed"
+
+
+def test_ordinary_worktrees_and_network_remotes_still_work(make_repo, tmp_path, config):
+    repo = make_repo()
+    repo.write("a.txt")
+    repo.commit("a")
+    repo.git("remote", "add", "origin", "//server/share/repo.git")
+    repo.git("worktree", "add", "-q", str(tmp_path / "second"), "-b", "second")
+    assert scan(find_repository(str(repo.root), config), config).file_count == 1
+    assert scan(find_repository(str(tmp_path / "second"), config), config).branch == "second"
+
+
+def test_hostile_manifests_do_not_stall_the_scan(make_repo, config):
+    import time
+
+    repo = make_repo()
+    filler = {"\n": "newlines", " ": "spaces", "a\n": "words", "[": "brackets", "<!--": "comments"}
+    for text, folder in filler.items():
+        for name in (
+            "pubspec.yaml",
+            "Gemfile",
+            "Makefile",
+            "go.mod",
+            "README.md",
+            "package.json",
+            "pyproject.toml",
+        ):
+            repo.write(f"{folder}/{name}", text * (250_000 // len(text)))
+    repo.write("README.md", "<!--" * 60_000)
+    start = time.perf_counter()
+    scan(repo.root, config)
+    assert time.perf_counter() - start < 15

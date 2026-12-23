@@ -62,7 +62,7 @@ test("add a repository, scan it and see its facts without changing it", async ({
   projectUrl = new URL(page.url()).pathname;
   await expect(page.getByText("React", { exact: true })).toBeVisible();
   await expect(page.getByText("Sells tea online.")).toBeVisible();
-  await expect(page.getByText("1 possible secret files")).toBeVisible();
+  await expect(page.getByText("possible secret files (1)")).toBeVisible();
 
   await page.getByRole("link", { name: "Files" }).click();
   await expect(page.getByText(".env")).toHaveCount(0);
@@ -73,7 +73,7 @@ test("add a repository, scan it and see its facts without changing it", async ({
 
   await page.getByRole("link", { name: "Git activity" }).click();
   await expect(page.getByText("First tea")).toBeVisible();
-  await expect(page.getByText("1 commits by 1 contributors")).toBeVisible();
+  await expect(page.getByText("Commits: 1. Contributors: 1.")).toBeVisible();
   expect(snapshot()).toEqual(before);
 });
 

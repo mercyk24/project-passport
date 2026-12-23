@@ -30,7 +30,7 @@
   "f.context": "Bối cảnh", "f.decision": "Quyết định", "f.consequences": "Hệ quả", "f.workaround": "Cách xử lý tạm",
   "f.due": "hạn {date}", "f.files": "{count} tệp", "f.in_folder": "trong `{folder}`",
   "progress.tasks": "Công việc: đã xong {done}/{total}, đang làm {active}.", "progress.issues": "Vấn đề đang mở: {count}.",
-  "activity.summary": "{commits} commit từ {people} người đóng góp. Commit gần nhất: {date}.",
+  "activity.summary": "Số commit: {commits}. Người đóng góp: {people}. Commit gần nhất: {date}.",
   "activity.limited": "Chỉ tính {commits} commit gần nhất.",
   "changelog.basis": "Tạo từ {count} thông điệp commit gần nhất, không gồm merge commit.",
   "next.continue_task": "Tiếp tục công việc: {title}", "next.start_task": "Bắt đầu công việc: {title}", "next.fix_issue": "Xử lý vấn đề: {title}",

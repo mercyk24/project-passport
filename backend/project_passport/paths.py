@@ -1,6 +1,7 @@
 """Path rules. Everything that touches a repository goes through RepoFiles."""
 
 import os
+import re
 import stat
 from pathlib import Path
 
@@ -32,6 +33,32 @@ def _looks_like_git(marker: Path) -> bool:
     return False
 
 
+_NETWORK_SETTING = re.compile(
+    rb"^\s{0,99}(?:path|excludesfile|attributesfile|worktree|file)[ \t]{0,99}=[ \t]{0,99}\"?[\\/]{2}",
+    re.I | re.M,
+)
+
+
+def reject_network_metadata(root: Path) -> None:
+    """Refuse Git metadata that points at a network share.
+
+    On Windows, merely opening such a path can send the user's credentials to that server.
+    """
+    marker = root / ".git"
+    if marker.is_file():
+        target = marker.read_bytes()[:4096].removeprefix(b"gitdir: ").strip().decode("utf-8", "replace")
+        if _is_network(target):
+            raise AppError("path_not_allowed", 403)
+        marker = Path(target) if os.path.isabs(target) else root / target
+    checks = (
+        (marker / "config", _NETWORK_SETTING),
+        (marker / "objects/info/alternates", re.compile(rb"^[\\/]{2}", re.M)),
+    )
+    for file, pattern in checks:
+        if file.is_file() and pattern.search(file.read_bytes()[:1_000_000]):
+            raise AppError("path_not_allowed", 403)
+
+
 def find_repository(raw: str, config: Config) -> Path:
     """Validate a user-supplied path and return the root of its Git repository."""
     raw = raw.strip().strip('"')
@@ -51,6 +78,8 @@ def find_repository(raw: str, config: Config) -> Path:
             raise AppError("path_not_directory", 400)
         os.scandir(path).close()
         root = next((p for p in (path, *path.parents) if _looks_like_git(p / ".git")), None)
+        if root:
+            reject_network_metadata(root)
     except PermissionError as exc:
         raise AppError("path_not_accessible", 403) from exc
     except (OSError, ValueError, RuntimeError) as exc:
