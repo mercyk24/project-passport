@@ -1,13 +1,13 @@
 # Technical decisions
 
-All decisions date from 2026-12-23 and are **proposed** until the owner approves the architecture.
+All decisions date from 2026-12-23. The owner **approved** them the same day.
 
-## Needs the owner's answer
+## Confirmed by the owner
 
 ### D-001: MIT licence
 **Proposal:** MIT. It is short, widely understood and allows easy reuse. The backend and frontend packages checked so far use MIT, BSD, Apache-2.0 or ISC licences.
 **Alternatives:** Apache-2.0 adds an explicit patent grant. AGPL-3.0 makes people who host modified versions share their changes, but some companies avoid it.
-**Until approved:** there is no `LICENSE` file, so the project is not yet open source.
+**Result:** approved; see [LICENSE](../LICENSE).
 
 ### D-002: The app never writes to a repository
 **Proposal:** documents are downloaded, not written into the user's repository. "Read-only" is then a simple promise that tests can prove.
@@ -51,3 +51,9 @@ shadcn/ui components are copied into the project by design, so we can add them b
 
 ### D-013: Test with an installed browser
 Playwright can drive the Edge or Chrome already on this machine, with no separate browser download.
+
+### D-014: Use the browser's dialog element
+It provides the focus trap, Escape and an inert background. A library for this would add inline styles and another dependency.
+
+### D-015: The app does not serve interactive API docs
+FastAPI's page loads scripts from another server. The OpenAPI schema itself is available at `/api/v1/openapi.json`.

@@ -471,3 +471,14 @@ def test_translations_have_the_same_keys():
     for key in en:
         assert set(re.findall(r"\{\w+\}", en[key])) == set(re.findall(r"\{\w+\}", vi[key])), key
     assert text("vi", "not.there") == "not.there"
+
+
+def test_api_reference_lists_every_path(app):
+    from pathlib import Path
+
+    page = (Path(__file__).parents[2] / "docs" / "API_REFERENCE.md").read_text("utf-8")
+    for path in app.openapi()["paths"]:
+        short = path.removeprefix(API).replace("{project_id}", "{id}")
+        for name in ("tasks", "issues", "decisions", "notes", "milestones"):
+            short = short.replace(f"/{name}", "/{collection}")
+        assert f" {short}`" in page or f" {short}?" in page, short

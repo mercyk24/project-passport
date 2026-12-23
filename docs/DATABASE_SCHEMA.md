@@ -1,6 +1,6 @@
 # Database schema
 
-Status: proposed. Alembic migrations will be the source of truth once they exist.
+Status: implemented in 0.1.0. `models.py` and the Alembic migrations are the source of truth, and a test keeps them equal.
 
 ## Conventions
 
@@ -31,7 +31,7 @@ erDiagram
 | `projects` | name, description, status (`planning`, `active`, `paused`, `completed`), current_focus, archived_at | index on archived_at |
 | `repositories` | project_id, root_path, path_key | unique project_id; unique path_key |
 | `scans` | repository_id, status (`completed`, `incomplete`, `failed`), started_at, finished_at, head_commit, branch, file_count, excluded_count, total_bytes, snapshot (JSON), snapshot_version, error_code | index (repository_id, started_at) |
-| `documents` | project_id, kind, language, content, generated_hash, generation_method, scan_id, generated_at | unique (project_id, kind, language) |
+| `documents` | project_id, kind, language, content, generated_hash, generation_method, scan_id, generated_at, updated_at | unique (project_id, kind, language) |
 | `document_revisions` | document_id, content, reason (`regenerated`, `edited`), created_at | index (document_id, created_at) |
 | `milestones` | project_id, title, description, due_date, status (`open`, `completed`) | index project_id |
 | `tasks` | project_id, milestone_id, title, description, status (`todo`, `in_progress`, `done`), priority (`low`, `medium`, `high`) | index (project_id, status) |
@@ -58,4 +58,4 @@ Source code, contents of excluded files, contributor emails, passwords and API k
 
 ## Failure handling
 
-At startup the app runs an integrity check and pending migrations. It copies the SQLite file before migrating. If the database is damaged, it stops with a clear message and leaves the file untouched.
+At startup the app runs a quick integrity check and pending migrations. It copies the SQLite file before migrating. If the database is damaged, it stops with a clear message and leaves the file untouched.

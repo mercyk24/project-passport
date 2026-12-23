@@ -1,6 +1,6 @@
 # Product requirements
 
-Status: proposed, awaiting approval. Nothing described here is implemented yet.
+Status: approved on 2026-12-23. The MVP is implemented; what remains unverified is in [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
 
 ## Problem and goal
 
@@ -36,7 +36,7 @@ Project context is scattered across code, commits, notes and AI chats, and is lo
 
 **Must (MVP):** US-1 to US-8 and US-10; AI off by default; light and dark themes; responsive, keyboard-accessible pages.
 
-**Should (MVP if time allows):** Ollama detection, model selection and one clearly labelled AI summary (US-9).
+**Should (included in the MVP):** Ollama detection, model selection and one clearly labelled AI summary (US-9).
 
 **Later:** accounts and multi-user mode, PostgreSQL deployment, an MCP server so assistants can read context directly, GitHub issue import, folder picker, writing documents into the repository after approval.
 
@@ -52,7 +52,7 @@ Project context is scattered across code, commits, notes and AI chats, and is lo
 
 ## Acceptance criteria and proof
 
-| # | Criterion | Planned proof |
+| # | Criterion | Proof |
 |---|---|---|
 | 1 | Add and manage repositories | API and end-to-end tests |
 | 2 | Scanning is correct | fixture repositories with known contents |
@@ -62,7 +62,7 @@ Project context is scattered across code, commits, notes and AI chats, and is lo
 | 6 | Handover packages export | ZIP opened and checked in a test |
 | 7 | Both languages work | key-parity test and end-to-end language switch |
 | 8 | AI can be disabled | test that no AI request occurs when disabled |
-| 9 | Core works offline | tests with outbound connections blocked |
+| 9 | Core works offline | end-to-end tests fail if any request leaves the machine |
 | 10 | Automated tests pass | recorded test output |
 | 11 | Sensitive files are excluded | planted fake secrets must not appear in any output |
 | 12 | Installation is verified | clean install following the README |

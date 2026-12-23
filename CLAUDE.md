@@ -2,13 +2,13 @@
 
 Read `docs/SESSION_HANDOVER.md` first, then `docs/ARCHITECTURE.md` and `docs/DECISIONS.md`.
 
-**Current gate:** planning only. Do not start the MVP until the owner has reviewed the architecture and asks for it.
+The MVP (0.1.0) is implemented. Commands are in `docs/TESTING.md`; limits are in `docs/KNOWN_ISSUES.md`.
 
 ## Rules that must not be broken
 
 - Never write to a scanned repository.
-- Start Git only through the hardened reader. Never call `git status` or a working-tree `git diff`; see `docs/SECURITY.md`.
-- Check every path for links and Windows junctions, and confirm it resolves inside the repository root.
+- Start Git only in `git_reader.py`. Never call `git status` or a working-tree `git diff`; see `docs/SECURITY.md`.
+- Read repository files only through `RepoFiles` in `paths.py`, which checks links and Windows junctions.
 - The app must work with AI off and without a network.
 - Label facts as verified, inferred, recorded or AI-generated. Never mix them.
 - Put all user-facing text in both the English and Vietnamese translation files.
@@ -17,4 +17,4 @@ Read `docs/SESSION_HANDOVER.md` first, then `docs/ARCHITECTURE.md` and `docs/DEC
 
 ## End of each session
 
-Update `docs/ROADMAP.md` and `docs/SESSION_HANDOVER.md` with exact test results, and update any document the change made untrue. Record new technical choices in `docs/DECISIONS.md`.
+Update `CHANGELOG.md`, `docs/ROADMAP.md` and `docs/SESSION_HANDOVER.md` with exact test results, and update any document the change made untrue. Record new technical choices in `docs/DECISIONS.md`.

@@ -1,0 +1,17 @@
+services:
+  passport:
+    build: .
+    ports:
+      # Local machine only. The app has no sign-in, so do not publish it more widely.
+      - "127.0.0.1:${PASSPORT_PORT:-8765}:8765"
+    volumes:
+      - passport-data:/data
+      - "${PASSPORT_REPOS:?Set PASSPORT_REPOS in .env to the folder that holds your repositories}:/repos:ro"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+volumes:
+  passport-data:

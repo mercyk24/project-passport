@@ -1,6 +1,6 @@
 # Architecture
 
-Status: proposed, awaiting approval. Reasons for each choice are in [DECISIONS.md](DECISIONS.md).
+Status: approved and implemented in 0.1.0. Reasons for each choice are in [DECISIONS.md](DECISIONS.md).
 
 ## Overview
 
@@ -25,11 +25,12 @@ flowchart LR
 | Module | Responsibility | May touch the repository? |
 |---|---|---|
 | `api` | HTTP routes, validation, error codes | No |
-| `security` | Path containment, sensitive-file rules, redaction, request checks | Path checks only |
+| `paths`, `secrets`, `request_guard` | Path containment, sensitive-file rules, redaction, request checks | Read, for `paths` only |
 | `git_reader` | The only place that starts `git` | Read |
-| `scanner` | File inventory and detection; produces a snapshot | Read, through the guard |
+| `scanner`, `detection` | File inventory and detection; produces a snapshot | Read, through `paths` |
 | `activity` | Commits, contributors, branches, change statistics | Through `git_reader` |
-| `knowledge` | Tasks, issues, decisions, notes, milestones | No |
+| `api/knowledge` | Tasks, issues, decisions, notes, milestones | No |
+| `services` | Joins database work and repository reads | Through the modules above |
 | `documents` | Builds and merges Markdown | No, uses the snapshot |
 | `handover` | Assembles, redacts and packages context | Reads HEAD only, for freshness |
 | `ai` | Provider interface and Ollama provider | No, receives prepared text |
@@ -53,7 +54,7 @@ Each generated part sits between marker comments. Regeneration replaces only tha
 
 **Handover**
 
-Snapshot + Git summary + knowledge records + user's current focus → redaction → `HANDOVER.md`. The ZIP adds `context.json` (versioned format), saved documents and a short usage note. "Next actions" come from task status and priority, not from AI.
+Snapshot (which includes a Git summary) + knowledge records + user's current focus → redaction → `HANDOVER.md`. The ZIP adds `context.json` (versioned format), saved documents and a short usage note. "Next actions" come from task status and priority, not from AI.
 
 ## Provenance labels
 
@@ -66,7 +67,7 @@ Snapshot + Git summary + knowledge records + user's current focus → redaction 
 
 ## Frontend
 
-React, TypeScript, Vite, Tailwind CSS, shadcn/ui-style components, React Router, TanStack Query and i18next. TanStack Query holds server state; there is no separate global store. The API returns error **codes**, which the interface translates.
+React, TypeScript, Vite, Tailwind CSS, shadcn/ui-style components, React Router, TanStack Query and i18next. TanStack Query holds server state; there is no separate global store. A change stays pending until the affected data has been loaded again, so an editor never opens old text. Dialogs use the browser's `<dialog>` element. The API returns error **codes**, which the interface translates.
 
 Pages: Dashboard, Projects, Settings and, inside a project, Overview, Explorer, Git Activity, Documentation, Tasks and Issues, Decisions, and Handover.
 
@@ -99,8 +100,8 @@ docs/
 
 | Risk | Status | Response |
 |---|---|---|
-| Reading an unfamiliar repo can run code | Confirmed, mitigation tested | Hardened reader and command allowlist |
-| Files outside the repo leak through junctions | Confirmed on Windows | Own path check on every file |
+| Reading an unfamiliar repo can run code | Confirmed; covered by tests | Hardened reader and command allowlist |
+| Files outside the repo leak through junctions | Confirmed on Windows; covered by tests | Own path check on every file |
 | Redaction misses a secret | Cannot be fully removed | Exclude by name, redact by pattern, require preview before export |
 | Framework detection is wrong | Expected at times | Show source and confidence |
 | Users do not keep knowledge current | Untested | Make packages useful from scan data alone; show stale data |

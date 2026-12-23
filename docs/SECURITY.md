@@ -1,6 +1,6 @@
 # Security model
 
-Status: proposed. These are requirements for the MVP, not existing protections. Items marked **tested** were confirmed by experiment (see [RESEARCH.md](RESEARCH.md)).
+Status: implemented in 0.1.0. The tests are in `backend/tests`, mainly `test_untrusted_repo.py`. Remaining gaps are in [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
 
 ## What we protect
 
@@ -15,16 +15,17 @@ Someone who already controls the user's operating-system account is out of scope
 
 ### Malicious repository runs code
 - Only `git_reader` may start Git, without a shell and with a time limit.
-- Allowed commands: `ls-files`, `log`, `for-each-ref`, `rev-parse`, `symbolic-ref`. `status` and working-tree `diff` are banned because filters still run (**tested**).
-- Every call disables `core.fsmonitor`, hooks, signature programs, prompts, lazy fetching, optional locks and all transport protocols, and passes `--work-tree` explicitly (`fsmonitor` and `--work-tree` **tested**).
+- Allowed commands: `ls-files`, `log`, `for-each-ref`, `rev-parse`, `rev-list`, `symbolic-ref`. `status` and working-tree `diff` are banned because filters still run.
+- Every call disables `core.fsmonitor`, hooks, signature programs, prompts, lazy fetching, optional locks and all transport protocols, and passes `--work-tree` explicitly.
 - `log` also uses `--no-ext-diff --no-textconv`.
 - User-supplied branch names must match a listed branch, so they cannot act as options.
 - Git's `safe.directory` ownership check stays on. The app explains the error and never changes Git settings.
 
 ### Files outside the repository
-- Skip symbolic links and Windows junctions, including any in a parent folder (**tested** as necessary).
+- A search for the repository never continues into a parent repository when `.git` is damaged.
+- Skip symbolic links and Windows junctions, including any in a parent folder.
 - Before reading, the resolved path must still be inside the root.
-- Reject network paths (`\\server\share`), which could send Windows credentials to another machine.
+- Reject network paths (`\\server\share`), which could send Windows credentials to another machine. Git metadata that names such a path is refused too, for known settings.
 - `PASSPORT_ALLOWED_ROOTS` can limit which folders may be added.
 
 ### Secrets
@@ -59,4 +60,4 @@ The SQLite file is not encrypted and is protected by the user's account permissi
 
 ## Reporting
 
-A root `SECURITY.md` with a reporting address will be added before publication. The owner needs to choose the contact method.
+See the root [SECURITY.md](../SECURITY.md).
