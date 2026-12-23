@@ -1,28 +1,44 @@
 # Known issues and limits
 
+Last updated: 2026-12-23, version 0.1.0. No failing test and no known critical or high defect is open.
+
 ## Not yet verified
 
-- **Docker:** the image and Compose file were written but never built. The CI workflow has never run either.
-- **Ollama:** tested only against a fake server.
-- **macOS, Linux and PostgreSQL:** never run.
+| Area | State | Until then |
+|---|---|---|
+| Docker | Image and Compose file written, never built | Install as described in the README |
+| CI | Workflow written, never run | Run the tests locally |
+| Ollama | Tested only against a fake server | Treat AI summaries as experimental |
+| macOS and Linux | Never run | Expect possible problems |
+| PostgreSQL | Never run | Use SQLite |
 
 ## Security limits
 
-- Secret detection uses file names and patterns. It will miss some secrets.
-- There is no sign-in. Anyone who can use your account, or any program running on your computer, can use the local API.
-- The database is not encrypted.
-- Network paths in a repository's Git config are refused for known settings. A config that includes a second local file, which then names a network path, is not detected. On Windows this could contact that server.
-- Text quoted from a repository could contain instructions aimed at an AI assistant. The package warns about this but cannot prevent it.
+| Limit | What to do |
+|---|---|
+| Secret detection uses file names and patterns, so it will miss some secrets. | Read the preview before sharing a package. |
+| There is no sign-in. Any program running on your computer can use the local API. | Do not open the app to other computers. |
+| The database is not encrypted. | Use disk encryption if the project is confidential. |
+| A repository's Git config that includes a second local file, which then names a network path, is not detected. On Windows, reading it could contact that server and send your credentials. | Do not add repositories you do not trust. |
+| Repository text in a package may contain instructions aimed at an AI assistant. The package warns about this but cannot prevent it. | Check what an assistant does with a package from an unknown project. |
 
 ## Functional limits
 
+**Repositories**
 - Uncommitted changes are not shown ([D-008](DECISIONS.md)).
-- Network folders and bare repositories cannot be added. One project has one repository.
-- A scan stops at 50,000 files or 60 seconds, and says so.
-- A scan reads at most 60 manifest files, starting with those nearest the root. A scan warning gives the number left out.
-- Git statistics cover the latest 20,000 commits; file changes cover 500 commits, without following renames.
-- Lists of tasks and other records show the newest 200. The interface says when there are more.
-- Dependencies of Maven and Gradle projects are recognised only for Spring Boot and JUnit.
-- Workspace packages are listed but their links to each other are not analysed.
-- There is no screen for earlier document versions. They are available through the API.
+- Network folders and bare repositories cannot be added.
+- One project has one repository.
 - There is no folder picker. Paths are typed or pasted.
+
+**Scanning**
+- A scan stops at 50,000 files or 60 seconds, and says so. `PASSPORT_MAX_FILES` changes the first limit.
+- At most 60 manifest files are read, starting with those nearest the root. A scan warning gives the number left out.
+- Maven and Gradle dependencies are recognised only for Spring Boot and JUnit.
+- Workspace packages are listed, but links between them are not analysed.
+
+**Git activity**
+- Statistics cover the latest 20,000 commits. File changes cover 500 commits and do not follow renames.
+
+**Records and documents**
+- Lists show the newest 200 records and say when there are more. Exports include all of them.
+- Earlier document versions are available only through the API.

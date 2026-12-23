@@ -1,46 +1,61 @@
 # Session handover
 
-## State on 2026-12-23
+Last updated: 2026-12-23. Code state: commit `1773137` on `master`. Later commits up to this update change documents only.
 
-The owner approved the architecture, the MIT licence and the direct use of Git. The MVP (0.1.0) is implemented and works on Windows. Nothing has been published or pushed.
+## Where the project stands
+
+The MVP (0.1.0) is implemented and works on Windows. All 12 acceptance criteria in the [PRD](PRD.md#acceptance-criteria-and-proof) are met there. It is not released: nothing has been published or pushed, and there is no Git remote.
+
+No code work is in progress.
+
+## Start here next time
+
+1. Read this page, then [KNOWN_ISSUES.md](KNOWN_ISSUES.md) and the next steps in the [roadmap](ROADMAP.md#next-before-publishing-010).
+2. Start the app: `backend/.venv/Scripts/project-passport` (Windows) and open `http://localhost:8765`.
+3. Run the tests before changing anything: see [TESTING.md](TESTING.md).
+
+## Completed
+
+- Research, requirements, architecture, security model, schema and API design.
+- Backend: projects, read-only scanner, Git activity, knowledge records, documents, handover packages, optional Ollama adapter.
+- Interface: all ten planned pages, in Vietnamese and English, light and dark.
+- Docker, CI, issue templates, user guide and contributor documents. Docker and CI have not been run.
 
 ## Test results
 
-Run on Windows 11 with Git 2.47.1 and Node 24.15.0.
+Full run on 2026-12-23 at the commit above. Windows 11, Git 2.47.1, Node 24.15.0, Python 3.14.4.
 
 | Check | Result |
 |---|---|
-| Backend, Python 3.14.4 | 119 passed, 1 skipped |
-| Backend, Python 3.12.10, clean clone | 119 passed, 1 skipped |
+| Backend tests | 119 passed, 1 skipped |
 | Ruff lint and format | passed |
 | Frontend type check and build | passed |
 | Frontend unit tests | 13 passed |
 | Browser tests in Edge | 9 passed |
+
+Earlier the same day, not repeated in this run:
+
+| Check | Result |
+|---|---|
+| Backend tests on Python 3.12.10, in a clean clone | 119 passed, 1 skipped |
 | Clean install following the README, then add, scan and export | worked |
 | Scan of 20,000 small files | 2.75 s |
 
-The skipped test needs permission to create symbolic links. The same rule for folders is tested with Windows junctions.
+The skipped test needs permission to create symbolic links. The same rule for folders is tested with Windows junctions. The offline criterion is checked by failing the browser tests if any request leaves the machine, not by disconnecting the network.
 
-## Acceptance criteria
+## Decisions the owner made
 
-All 12 criteria in the [PRD](PRD.md#acceptance-criteria-and-proof) are met on Windows. Criterion 9 (offline) is checked by failing the browser tests if any request leaves the machine, not by disconnecting the network.
+- MIT licence (D-001).
+- The app never writes to a scanned repository (D-002).
+- Call Git directly instead of using GitPython (D-003).
 
-## Not verified
+The reasons are in [DECISIONS.md](DECISIONS.md).
 
-Docker, the CI workflow, a real Ollama, PostgreSQL, macOS and Linux. See [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+## Waiting for the owner
 
-## Problems found and fixed while testing
-
-- Choosing Edit while a document was regenerating lost the draft. Changes now stay pending until the new data has loaded.
-- Git metadata could name a network share. Known settings are now refused.
-- Some manifest patterns could be slow on hostile files. They no longer match across lines, and a test limits the time.
-- A password already hidden in a URL was counted again.
-
-## Next steps
-
-1. Use the app on real projects and note what is missing.
-2. Follow "Before publishing 0.1.0" in the [roadmap](ROADMAP.md).
+- Where to publish, and permission to push. CI cannot run before that.
 
 ## Environment notes
 
-Docker and Ollama are missing on this machine. The project's Claude settings ask for confirmation before `npx`, so use the scripts in `package.json`.
+- Docker and Ollama are not installed on this machine.
+- The project's Claude settings ask for confirmation before `npx`, so use the scripts in `package.json`.

@@ -1,41 +1,42 @@
 # Roadmap
 
-Each stage ends only when its tests have been run and the result recorded.
+Last updated: 2026-12-23. A stage is done only when its tests have been run and the result recorded in [SESSION_HANDOVER.md](SESSION_HANDOVER.md).
 
-| Stage | Scope | Done when | Status |
+## Done
+
+| Stage | Scope | Evidence |
+|---|---|---|
+| 0 | Research and experiments | [RESEARCH.md](RESEARCH.md) |
+| 1 | Requirements, architecture, schema, API and security design | Approved by the owner |
+| 2a | Database, migrations, request protection, hardened Git reader, path rules | Hostile-repository tests |
+| 2b | Projects, scanner, Git activity | Results match fixture repositories |
+| 2c | Tasks, issues, decisions, notes, milestones | API tests |
+| 2d | Documents and handover export | User text survives regeneration; planted secrets never appear |
+| 2e | Bilingual interface | Browser tests |
+| 2f | Optional Ollama adapter | Tests against a fake server |
+| 3 | End-to-end and edge-case tests | All pass on Windows |
+| 4 | Security, accessibility and performance review | No known critical or high issue open |
+
+## Next: before publishing 0.1.0
+
+Stage 5 is partly done: the install guide was verified on Windows and the release files are written.
+
+| Step | Needs | Done when | Status |
 |---|---|---|---|
-| 0 | Research and experiments | Report written with sources | Done |
-| 1 | Requirements, architecture, schema, API and security design | Owner approves | Done |
-| 2a | App skeleton, database, migrations, request protection, hardened Git reader, path guard | Malicious-repository tests pass on Windows | Done |
-| 2b | Projects, scanner, Git activity | Results match fixture repositories | Done |
-| 2c | Tasks, issues, decisions, notes, milestones | API tests pass | Done |
-| 2d | Documents and handover export | User text survives regeneration; planted secrets never appear | Done |
-| 2e | Bilingual interface | Every must-have story works in the browser | Done |
-| 2f | Optional Ollama adapter | Works against a fake server; app is unaffected when off | Done |
-| 3 | End-to-end and edge-case tests | All acceptance criteria have recorded proof | Done on Windows |
-| 4 | Security, accessibility and performance review | No open critical or high issue | Done; limits in KNOWN_ISSUES |
-| 5 | Docker, CI, install guide, contribution files | Clean install verified | Clean install verified on Windows; Docker and CI not run |
+| Use the app on real projects | The owner's repositories | Problems found are fixed or listed in known issues | Not started |
+| Build and run Docker | A machine with Docker, or CI | A mounted repository can be added, scanned and exported | Not started |
+| Run CI | A remote repository and permission to push | Windows, macOS and Linux jobs pass | Not started |
+| Try AI summaries | Ollama and a local model | A Vietnamese and an English summary are created | Not started |
+| Open private vulnerability reports | The published repository | The link in `SECURITY.md` works | Not started |
 
-Security comes first in 2a because every later feature depends on it. The handover engine comes before the interface so the main value is proven early.
+## After 0.1.0
 
-## Checks this machine cannot complete
+In proposed order. None is started.
 
-- **Docker:** not installed here.
-- **Ollama:** not installed here; only a fake server can be used.
-- **macOS and Linux:** need CI, which needs a remote repository and the owner's permission to publish.
-
-## Before publishing 0.1.0
-
-1. Build and run the Docker image.
-2. Run CI on Windows, macOS and Linux.
-3. Try AI summaries with a real Ollama model.
-4. Owner decides where to publish and enables private vulnerability reports.
-
-## After the MVP
-
-1. Try handover packages on real projects with at least two assistants and compare against a hand-written note.
-2. Screen for earlier document versions, and a folder picker.
-3. MCP server for direct access by assistants.
-4. Writing documents into a repository after explicit approval.
-5. PostgreSQL support with tests.
-6. Accounts and multi-user mode.
+1. Compare handover packages with hand-written notes, using at least two AI assistants. This tests the main product assumption, so its result may change the order below.
+2. Screen for earlier document versions.
+3. Folder picker.
+4. MCP server, so assistants can read the context directly.
+5. Writing documents into a repository after explicit approval.
+6. PostgreSQL support with tests.
+7. Accounts and multi-user mode. Required before any public deployment.
