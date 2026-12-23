@@ -1,6 +1,6 @@
 # Session handover
 
-Last updated: 2026-12-23. Code state: `master` with the long-text AI fix (D-018), made after commit `d85d578`.
+Last updated: 2026-12-23. Code state: commit `91ccec9` on `master`. Later commits up to this update change only documents. The 0.1.0 release is prepared but not tagged or published.
 
 ## Where the project stands
 
@@ -33,15 +33,22 @@ Full run on 2026-12-23 with the code state above. Windows 11, Git 2.47.1, Node 2
 | Frontend unit tests | 13 passed |
 | Browser tests in Edge | 9 passed |
 
-CI on GitHub, for commit `922121f`, which is older than the AI fix. The owner reported that the run passed, as did the earlier one on `fddf500`; the session that wrote this page could not open the private repository's results.
+CI on GitHub, for the same commit. The owner reported that the run passed, as did earlier ones on `922121f` and `fddf500`; the session that wrote this page could not open the private repository's results.
 
-The history was rewritten later that day to replace the author email. Files, dates and messages did not change, but every commit ID did. GitHub shows those two runs under the old IDs: `5d0abdf` for `922121f`, and `04d4d65` for `fddf500`.
+The history was rewritten later that day to replace the author email. Files, dates and messages did not change, but every commit ID did. GitHub shows those two earlier runs under the old IDs: `5d0abdf` for `922121f`, and `04d4d65` for `fddf500`.
 
 | Job | Checks |
 |---|---|
 | Backend | Ruff and tests on Windows, macOS and Linux, with Python 3.12 and 3.14 |
 | Frontend | Build, unit tests and browser tests in Chrome on Linux |
 | Docker | Build, start, add and scan a repository, then export a Vietnamese ZIP handover and check its contents. The export check is new in `922121f` |
+
+Release check on commit `91ccec9`, from a clean clone, in new Python environments:
+
+| Install | Result |
+|---|---|
+| From source, with the README's commands, Python 3.12.10 | Started; add, scan and ZIP export in both languages worked |
+| From a built wheel, Python 3.14.4 | Same |
 
 Earlier the same day, before the scan fixes and not repeated since:
 
@@ -90,7 +97,7 @@ The reasons are in [DECISIONS.md](DECISIONS.md).
 
 ## Waiting for the owner
 
-- When to make the repository public and release 0.1.0.
+- When to make the repository public and release 0.1.0: push, tag `v0.1.0`, then create the GitHub release. If the tag is made on another day, change the date in the changelog. The old commits with the school email may still open on GitHub for someone who knows their IDs; only recreating the repository before publishing removes them for certain.
 - Permission for each further push.
 - A review of D-016 to D-018 in [DECISIONS.md](DECISIONS.md).
 

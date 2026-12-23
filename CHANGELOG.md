@@ -2,7 +2,7 @@
 
 This project uses [semantic versioning](https://semver.org).
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-23)
 
 First MVP. Used on Windows; on macOS and Linux only the automated tests have run. See [known issues](docs/KNOWN_ISSUES.md).
 

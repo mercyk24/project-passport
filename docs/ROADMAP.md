@@ -25,8 +25,10 @@ Stage 5 is partly done: the install guide was verified on Windows and the releas
 |---|---|---|---|
 | Use the app on real projects | The owner's repositories | Problems found are fixed or listed in known issues | Done 2026-12-23 on seven repositories; see [SESSION_HANDOVER.md](SESSION_HANDOVER.md#real-project-trial) |
 | Build and run Docker | A machine with Docker, or CI | A mounted repository can be added, scanned and exported | Done 2026-12-23 in CI on commit `922121f` |
-| Run CI | A remote repository and permission to push | Windows, macOS and Linux jobs pass | Done 2026-12-23 on commits `fddf500` and `922121f` |
+| Run CI | A remote repository and permission to push | Windows, macOS and Linux jobs pass | Done 2026-12-23, most recently on commit `91ccec9` |
 | Try AI summaries | Ollama and a local model | A Vietnamese and an English summary are created | Done 2026-12-23 with `gemma3:1b`; see [SESSION_HANDOVER.md](SESSION_HANDOVER.md#ollama-trial) |
+| Prepare the 0.1.0 release files | Nothing | A clean install works; the changelog has a date; release notes are drafted | Done 2026-12-23. Source only, see [DEVELOPMENT_GUIDE.md](DEVELOPMENT_GUIDE.md#build-a-self-contained-package) |
+| Publish 0.1.0 | The owner's permission | The repository is public, tagged `v0.1.0`, with a GitHub release | Not started |
 | Open private vulnerability reports | The published repository | The link in `SECURITY.md` works | Not started |
 
 ## After 0.1.0
@@ -40,3 +42,4 @@ In proposed order. None is started.
 5. Writing documents into a repository after explicit approval.
 6. PostgreSQL support with tests.
 7. Accounts and multi-user mode. Required before any public deployment.
+8. A ready-made package that includes third-party licence texts, so users do not need Node.js.

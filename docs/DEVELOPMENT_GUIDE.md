@@ -43,6 +43,8 @@ The interface reloads by itself. Restart the server after Python changes.
 
 Copy `frontend/dist` to `backend/project_passport/static`, then build the wheel. The Dockerfile does the same.
 
+Do not publish the wheel or the image yet. They contain bundled JavaScript but not the licence texts of the packages in it, which those licences require. Releases are source only for now.
+
 ## Environment variables
 
 `PASSPORT_DATA_DIR`, `PASSPORT_ALLOWED_ROOTS`, `PASSPORT_MAX_FILES`, `PASSPORT_HOST` and `PASSPORT_PORT` are described in [.env.example](../.env.example) or by their names. Also:
