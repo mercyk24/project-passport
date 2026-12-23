@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project-passport"
+version = "0.1.0"
+description = "Local-first project knowledge and AI context handover"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.168,<1",
+  "pydantic>=2.14,<3",
+  "sqlalchemy>=2.1,<3",
+  "alembic>=1.20,<2",
+  "uvicorn>=0.58,<1",
+  "httpx>=0.29,<1",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.3,<4"]
+dev = ["pytest>=9,<10", "ruff>=0.17"]
+
+[project.scripts]
+project-passport = "project_passport.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["project_passport*"]
+
+[tool.setuptools.package-data]
+project_passport = ["locales/*.json", "migrations/*.mako", "static/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+# S603/S607: Git is started without a shell, from one module. S101: asserts in tests.
+# E501: the formatter wraps code; long tables and patterns are left alone.
+ignore = ["S603", "B008", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
