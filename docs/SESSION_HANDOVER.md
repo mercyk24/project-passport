@@ -4,7 +4,7 @@ Last updated: 2026-12-23. Code state: commit `91ccec9` on `master`. Later commit
 
 ## Where the project stands
 
-The MVP (0.1.0) is implemented and works on Windows. All 12 acceptance criteria in the [PRD](PRD.md#acceptance-criteria-and-proof) are met there. It is not released. The code is in a private GitHub repository, `mercyk24/project-passport`; `master` was first pushed on 2026-12-23.
+The MVP (0.1.0) is implemented and works on Windows. All 12 acceptance criteria in the [PRD](PRD.md#acceptance-criteria-and-proof) are met there. It is not released. The code is in a private GitHub repository, `mercyk24/project-passport`; the repository was recreated on 2026-12-23.
 
 No code work is in progress. The remaining steps before release all need something from the owner; see [below](#waiting-for-the-owner).
 
@@ -35,7 +35,7 @@ Full run on 2026-12-23 with the code state above. Windows 11, Git 2.47.1, Node 2
 
 CI on GitHub, for the same commit. The owner reported that the run passed, as did earlier ones on `922121f` and `fddf500`; the session that wrote this page could not open the private repository's results.
 
-The history was rewritten later that day to replace the author email. Files, dates and messages did not change, but every commit ID did. GitHub shows those two earlier runs under the old IDs: `5d0abdf` for `922121f`, and `04d4d65` for `fddf500`.
+Those runs were on the earlier GitHub repository, so their pages no longer exist. The first run on the recreated one is not recorded yet.
 
 | Job | Checks |
 |---|---|
@@ -97,7 +97,7 @@ The reasons are in [DECISIONS.md](DECISIONS.md).
 
 ## Waiting for the owner
 
-- When to make the repository public and release 0.1.0: push, tag `v0.1.0`, then create the GitHub release. If the tag is made on another day, change the date in the changelog. The old commits with the school email may still open on GitHub for someone who knows their IDs; only recreating the repository before publishing removes them for certain.
+- When to make the repository public and release 0.1.0: push, tag `v0.1.0`, then create the GitHub release. If the tag is made on another day, change the date in the changelog.
 - Permission for each further push.
 - A review of D-016 to D-018 in [DECISIONS.md](DECISIONS.md).
 
