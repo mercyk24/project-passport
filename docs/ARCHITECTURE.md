@@ -105,4 +105,4 @@ docs/
 | Redaction misses a secret | Cannot be fully removed | Exclude by name, redact by pattern, require preview before export |
 | Framework detection is wrong | Expected at times | Show source and confidence |
 | Users do not keep knowledge current | Untested | Make packages useful from scan data alone; show stale data |
-| Docker setup | Build, start, add and scan pass in CI; export is untested there | Test an export from the container |
+| Docker setup | Build, start, add, scan and ZIP export pass in CI; daily use is untested | Keep the CI check; prefer the install in the README |

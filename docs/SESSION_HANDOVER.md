@@ -33,13 +33,13 @@ Full run on 2026-12-23 with the code state above. Windows 11, Git 2.47.1, Node 2
 | Frontend unit tests | 13 passed |
 | Browser tests in Edge | 9 passed |
 
-CI on GitHub, for the same commit. The owner reported that the run passed; the session that wrote this page could not open the private repository's results.
+CI on GitHub, for commit `5d0abdf`, which has the same application code. The owner reported that the run passed, as did the earlier one on `04d4d65`; the session that wrote this page could not open the private repository's results.
 
 | Job | Checks |
 |---|---|
 | Backend | Ruff and tests on Windows, macOS and Linux, with Python 3.12 and 3.14 |
 | Frontend | Build, unit tests and browser tests in Chrome on Linux |
-| Docker | Build, start, add and scan a repository. An export check was added after this run; its first result is pending |
+| Docker | Build, start, add and scan a repository, then export a Vietnamese ZIP handover and check its contents. The export check is new in `5d0abdf` |
 
 Earlier the same day, before the scan fixes and not repeated since:
 

@@ -24,8 +24,8 @@ Stage 5 is partly done: the install guide was verified on Windows and the releas
 | Step | Needs | Done when | Status |
 |---|---|---|---|
 | Use the app on real projects | The owner's repositories | Problems found are fixed or listed in known issues | Done 2026-12-23 on seven repositories; see [SESSION_HANDOVER.md](SESSION_HANDOVER.md#real-project-trial) |
-| Build and run Docker | A machine with Docker, or CI | A mounted repository can be added, scanned and exported | Partly done: add and scan pass in CI. An export check was added to CI; its first result is pending |
-| Run CI | A remote repository and permission to push | Windows, macOS and Linux jobs pass | Done 2026-12-23 on commit `04d4d65` |
+| Build and run Docker | A machine with Docker, or CI | A mounted repository can be added, scanned and exported | Done 2026-12-23 in CI on commit `5d0abdf` |
+| Run CI | A remote repository and permission to push | Windows, macOS and Linux jobs pass | Done 2026-12-23 on commits `04d4d65` and `5d0abdf` |
 | Try AI summaries | Ollama and a local model | A Vietnamese and an English summary are created | Not started |
 | Open private vulnerability reports | The published repository | The link in `SECURITY.md` works | Not started |
 

@@ -6,7 +6,7 @@ Last updated: 2026-12-23, version 0.1.0. No failing test and no known critical o
 
 | Area | State | Until then |
 |---|---|---|
-| Docker | Build, start, add and scan pass in CI. Export and daily use not tried | Prefer the install described in the README |
+| Docker | Build, start, add, scan and ZIP export pass in CI. Daily use not tried | Prefer the install described in the README |
 | Ollama | Tested only against a fake server | Treat AI summaries as experimental |
 | macOS and Linux | Backend tests pass in CI on both, browser tests on Linux only. Nobody has used the app there | Expect small problems |
 | PostgreSQL | Never run | Use SQLite |
