@@ -19,6 +19,7 @@
 - Uncommitted changes are not shown ([D-008](DECISIONS.md)).
 - Network folders and bare repositories cannot be added. One project has one repository.
 - A scan stops at 50,000 files or 60 seconds, and says so.
+- A scan reads at most 60 manifest files, starting with those nearest the root. A scan warning gives the number left out.
 - Git statistics cover the latest 20,000 commits; file changes cover 500 commits, without following renames.
 - Lists of tasks and other records show the newest 200. The interface says when there are more.
 - Dependencies of Maven and Gradle projects are recognised only for Spring Boot and JUnit.
