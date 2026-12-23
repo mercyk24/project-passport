@@ -1,6 +1,6 @@
 # Session handover
 
-Last updated: 2026-12-23. Code state: commit `04d4d65` on `master`. Later commits up to this update change only documents and the CI workflow.
+Last updated: 2026-12-23. Code state: commit `fddf500` on `master`. Later commits up to this update change only documents and the CI workflow.
 
 ## Where the project stands
 
@@ -33,13 +33,15 @@ Full run on 2026-12-23 with the code state above. Windows 11, Git 2.47.1, Node 2
 | Frontend unit tests | 13 passed |
 | Browser tests in Edge | 9 passed |
 
-CI on GitHub, for commit `5d0abdf`, which has the same application code. The owner reported that the run passed, as did the earlier one on `04d4d65`; the session that wrote this page could not open the private repository's results.
+CI on GitHub, for commit `922121f`, which has the same application code. The owner reported that the run passed, as did the earlier one on `fddf500`; the session that wrote this page could not open the private repository's results.
+
+The history was rewritten later that day to replace the author email. Files, dates and messages did not change, but every commit ID did. GitHub shows those two runs under the old IDs: `5d0abdf` for `922121f`, and `04d4d65` for `fddf500`.
 
 | Job | Checks |
 |---|---|
 | Backend | Ruff and tests on Windows, macOS and Linux, with Python 3.12 and 3.14 |
 | Frontend | Build, unit tests and browser tests in Chrome on Linux |
-| Docker | Build, start, add and scan a repository, then export a Vietnamese ZIP handover and check its contents. The export check is new in `5d0abdf` |
+| Docker | Build, start, add and scan a repository, then export a Vietnamese ZIP handover and check its contents. The export check is new in `922121f` |
 
 Earlier the same day, before the scan fixes and not repeated since:
 
@@ -71,7 +73,7 @@ The reasons are in [DECISIONS.md](DECISIONS.md).
 
 ## Waiting for the owner
 
-- When to make the repository public and release 0.1.0. Commits contain the owner's school email address; changing it means rewriting history, which is easiest before that.
+- When to make the repository public and release 0.1.0.
 - Permission for each further push.
 - Ollama with a local model, to try real AI summaries.
 - A review of D-016 and D-017 in [DECISIONS.md](DECISIONS.md).
