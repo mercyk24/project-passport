@@ -1,29 +1,46 @@
 # Session handover
 
-## 2026-12-23: research and planning
+## State on 2026-12-23
 
-The owner limited this session to research, planning and architecture documents. The MVP starts only when the owner asks for it after reading the report.
+The owner approved the architecture, the MIT licence and the direct use of Git. The MVP (0.1.0) is implemented and works on Windows. Nothing has been published or pushed.
 
-**Completed**
-- Reviewed eight existing tools and identified the differentiation.
-- Tested the riskiest Git, Windows path, performance and Python 3.14 assumptions in a temporary folder.
-- Wrote the requirements, architecture, security model, schema, API design, decisions and roadmap.
+## Test results
 
-**Test results**
-- There is no product code, so there are no automated tests.
-- Experiment results are in [RESEARCH.md](RESEARCH.md#technical-experiments).
+Run on Windows 11 with Git 2.47.1 and Node 24.15.0.
 
-**Waiting for the owner**
-1. Approval of the architecture.
-2. Licence choice (D-001).
-3. Agreement to call Git directly instead of using GitPython (D-003).
+| Check | Result |
+|---|---|
+| Backend, Python 3.14.4 | 119 passed, 1 skipped |
+| Backend, Python 3.12.10, clean clone | 119 passed, 1 skipped |
+| Ruff lint and format | passed |
+| Frontend type check and build | passed |
+| Frontend unit tests | 13 passed |
+| Browser tests in Edge | 9 passed |
+| Clean install following the README, then add, scan and export | worked |
+| Scan of 20,000 small files | 2.75 s |
 
-D-002 (never write to a repository) is worth confirming at the same time.
+The skipped test needs permission to create symbolic links. The same rule for folders is tested with Windows junctions.
 
-**Next step after approval**
+## Acceptance criteria
 
-Start roadmap stage 2a. Write the malicious-repository tests before the Git reader: `core.fsmonitor`, clean filter, textconv, external diff, signature program, `core.worktree`, symbolic link, junction, and a file name with Vietnamese characters.
+All 12 criteria in the [PRD](PRD.md#acceptance-criteria-and-proof) are met on Windows. Criterion 9 (offline) is checked by failing the browser tests if any request leaves the machine, not by disconnecting the network.
 
-**Environment**
+## Not verified
 
-Windows 11, Python 3.14.4 (3.12 and 3.13 also present), Node 24.15.0, Git 2.47.1, Edge and Chrome. Docker and Ollama are missing. The project's Claude settings ask for confirmation before `npx` commands, so prefer scripts in `package.json`.
+Docker, the CI workflow, a real Ollama, PostgreSQL, macOS and Linux. See [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+
+## Problems found and fixed while testing
+
+- Choosing Edit while a document was regenerating lost the draft. Changes now stay pending until the new data has loaded.
+- Git metadata could name a network share. Known settings are now refused.
+- Some manifest patterns could be slow on hostile files. They no longer match across lines, and a test limits the time.
+- A password already hidden in a URL was counted again.
+
+## Next steps
+
+1. Use the app on real projects and note what is missing.
+2. Follow "Before publishing 0.1.0" in the [roadmap](ROADMAP.md).
+
+## Environment notes
+
+Docker and Ollama are missing on this machine. The project's Claude settings ask for confirmation before `npx`, so use the scripts in `package.json`.

@@ -14,7 +14,7 @@ Each stage ends only when its tests have been run and the result recorded.
 | 2f | Optional Ollama adapter | Works against a fake server; app is unaffected when off | Done |
 | 3 | End-to-end and edge-case tests | All acceptance criteria have recorded proof | Done on Windows |
 | 4 | Security, accessibility and performance review | No open critical or high issue | Done; limits in KNOWN_ISSUES |
-| 5 | Docker, CI, install guide, contribution files | Clean install verified | Files written; Docker and CI not run |
+| 5 | Docker, CI, install guide, contribution files | Clean install verified | Clean install verified on Windows; Docker and CI not run |
 
 Security comes first in 2a because every later feature depends on it. The handover engine comes before the interface so the main value is proven early.
 
