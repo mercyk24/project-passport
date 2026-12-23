@@ -1,10 +1,10 @@
 # Session handover
 
-Last updated: 2026-12-23. Code state: the commit "Fix scan problems found on real projects" on `master`.
+Last updated: 2026-12-23. Code state: commit `04d4d65` on `master`. Later commits up to this update change documents only.
 
 ## Where the project stands
 
-The MVP (0.1.0) is implemented and works on Windows. All 12 acceptance criteria in the [PRD](PRD.md#acceptance-criteria-and-proof) are met there. It is not released: nothing has been published or pushed, and there is no Git remote.
+The MVP (0.1.0) is implemented and works on Windows. All 12 acceptance criteria in the [PRD](PRD.md#acceptance-criteria-and-proof) are met there. It is not released. The code is in a private GitHub repository, `mercyk24/project-passport`; `master` was first pushed on 2026-12-23.
 
 No code work is in progress. The remaining steps before release all need something from the owner; see [below](#waiting-for-the-owner).
 
@@ -19,7 +19,7 @@ No code work is in progress. The remaining steps before release all need somethi
 - Research, requirements, architecture, security model, schema and API design.
 - Backend: projects, read-only scanner, Git activity, knowledge records, documents, handover packages, optional Ollama adapter.
 - Interface: all ten planned pages, in Vietnamese and English, light and dark.
-- Docker, CI, issue templates, user guide and contributor documents. Docker and CI have not been run.
+- Docker, CI, issue templates, user guide and contributor documents. CI has run; Docker is tested only there.
 
 ## Test results
 
@@ -32,6 +32,14 @@ Full run on 2026-12-23 with the code state above. Windows 11, Git 2.47.1, Node 2
 | Frontend type check and build | passed |
 | Frontend unit tests | 13 passed |
 | Browser tests in Edge | 9 passed |
+
+CI on GitHub, for the same commit. The owner reported that the run passed; the session that wrote this page could not open the private repository's results.
+
+| Job | Checks |
+|---|---|
+| Backend | Ruff and tests on Windows, macOS and Linux, with Python 3.12 and 3.14 |
+| Frontend | Build, unit tests and browser tests in Chrome on Linux |
+| Docker | Build, start, add and scan a repository |
 
 Earlier the same day, before the scan fixes and not repeated since:
 
@@ -63,7 +71,8 @@ The reasons are in [DECISIONS.md](DECISIONS.md).
 
 ## Waiting for the owner
 
-- Where to publish, and permission to push. CI cannot run before that, and CI is also the way to test Docker, macOS and Linux.
+- When to make the repository public and release 0.1.0. Commits contain the owner's school email address; changing it means rewriting history, which is easiest before that.
+- Permission for each further push.
 - Ollama with a local model, to try real AI summaries.
 - A review of D-016 and D-017 in [DECISIONS.md](DECISIONS.md).
 

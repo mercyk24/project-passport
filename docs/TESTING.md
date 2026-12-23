@@ -35,8 +35,9 @@ npm run e2e
 
 ## Not covered
 
-- A running Ollama, PostgreSQL and Docker.
-- macOS and Linux, until CI runs.
+- A running Ollama and PostgreSQL.
+- Docker beyond build, start, add and scan, which CI checks.
+- The interface in a browser on macOS. CI runs the browser tests on Linux only.
 - Screen readers. Automated accessibility rules find only part of the problems.
 - Reading a linked file is skipped on Windows accounts that may not create symbolic links. Linked folders are tested.
 

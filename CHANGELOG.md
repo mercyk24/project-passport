@@ -4,7 +4,7 @@ This project uses [semantic versioning](https://semver.org).
 
 ## 0.1.0 (unreleased)
 
-First MVP. Tested on Windows only; see [known issues](docs/KNOWN_ISSUES.md).
+First MVP. Used on Windows; on macOS and Linux only the automated tests have run. See [known issues](docs/KNOWN_ISSUES.md).
 
 ### Added
 
@@ -17,7 +17,7 @@ First MVP. Tested on Windows only; see [known issues](docs/KNOWN_ISSUES.md).
 - Handover packages as Markdown or ZIP, including a machine-readable `context.json`.
 - Vietnamese and English interface and documents. Light and dark themes.
 - Optional AI summaries through Ollama, off by default.
-- Docker files and a CI workflow, not yet run.
+- Docker files, and a CI workflow for Windows, macOS, Linux and Docker.
 
 ### Fixed
 

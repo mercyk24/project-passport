@@ -48,7 +48,7 @@ Your data is in `.project-passport` in your home folder. Copy that folder, with 
 
 Copy `.env.example` to `.env`, set `PASSPORT_REPOS` to the folder that holds your repositories, then run `docker compose up --build`. In the app, enter paths as the container sees them, for example `/repos/my-app`.
 
-The Docker setup has not been run yet; see [known issues](docs/KNOWN_ISSUES.md).
+CI builds the image, then adds and scans a repository in it. Exporting from the container has not been tried; see [known issues](docs/KNOWN_ISSUES.md).
 
 ## Documentation
 
