@@ -50,6 +50,8 @@ class OllamaProvider:
             response = self._client.request(method, path, **kwargs)
             if response.status_code == 404:
                 raise AppError("ai_model_missing", 409)
+            if response.status_code == 400 and "context size" in response.text:
+                raise AppError("ai_prompt_too_long", 413)
             if response.status_code != 200:
                 raise AppError("ai_unavailable", 503)
             data = response.json()
@@ -73,7 +75,17 @@ class OllamaProvider:
             raise AppError("ai_model_missing", 409, model=model)
         if known[model]["cloud"] and not self.allow_remote:
             raise AppError("ai_remote_not_allowed", 403)
-        body = {"model": model, "prompt": prompt, "stream": False}
+        # By default Ollama keeps 4096 tokens on small machines and silently drops the start of a longer
+        # prompt, which is where our instructions are. Ask for enough room, and for an error if it still
+        # does not fit. Measured: about 3 characters per token in English and Vietnamese.
+        room = max(4096, len(prompt) // 2 + 1024)
+        body = {
+            "model": model,
+            "prompt": prompt,
+            "stream": False,
+            "truncate": False,
+            "options": {"num_ctx": room},
+        }
         answer = self._call("POST", "/api/generate", json=body, timeout=300).get("response")
         if not isinstance(answer, str) or not answer.strip():
             raise AppError("ai_empty_answer", 503)

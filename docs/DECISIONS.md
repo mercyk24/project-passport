@@ -67,3 +67,6 @@ Only UTF-8 and marked UTF-16 are read. Guessing other encodings could produce te
 
 ### D-017: Decide the language of `.h` files per project
 They count as C++ only if the project has C++ sources and no C sources. Looking inside each header would mean opening source files, which the scanner does not do.
+
+### D-018: Ask Ollama for enough context, and refuse to cut text
+Ollama used 4096 tokens here and silently dropped the start of longer text. The app now requests room based on text length (at least 4096 tokens, otherwise half the character count plus 1024) and turns off cutting. The cost is more memory and time for long text, and an error when the model cannot take it.

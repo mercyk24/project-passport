@@ -156,7 +156,8 @@ test("AI can be turned on, reports a missing server, and turned off", async ({ p
   await page.getByLabel("Use AI through Ollama").click();
   await page.getByLabel("Ollama address").fill("http://127.0.0.1:9");
   await page.getByRole("button", { name: "Save" }).click();
-  await expect(page.getByText("Cannot reach Ollama")).toBeVisible();
+  // Windows takes about 2 s to refuse a connection, and the page asks twice.
+  await expect(page.getByText("Cannot reach Ollama")).toBeVisible({ timeout: 15_000 });
   await page.getByLabel("Ollama address").fill("http://example.com");
   await page.getByRole("button", { name: "Save" }).click();
   await expect(page.getByRole("alert")).toContainText("outside this computer");

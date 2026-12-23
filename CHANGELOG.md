@@ -27,6 +27,7 @@ Found by using the app on real projects before release:
 - C++ projects without C sources had their `.h` files counted as C.
 - xUnit v3, `react-router-dom` and Entity Framework Core were not recognised.
 - README excerpts showed bold markers.
+- Ollama silently dropped the start of long summary requests, including the app's instructions. The app now asks for enough room and reports text that is still too long.
 
 ### Security
 

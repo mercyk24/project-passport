@@ -35,7 +35,7 @@ npm run e2e
 
 ## Not covered
 
-- A running Ollama and PostgreSQL.
+- PostgreSQL, and a running Ollama. The automated tests use a fake Ollama; the real one was tried by hand.
 - Docker beyond build, start, add, scan and a ZIP export, which CI checks.
 - The interface in a browser on macOS. CI runs the browser tests on Linux only.
 - Screen readers. Automated accessibility rules find only part of the problems.

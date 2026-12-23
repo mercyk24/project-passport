@@ -65,4 +65,4 @@ Ollama can run [cloud models](https://docs.ollama.com/cloud) through the same lo
 
 - That developers will keep recording tasks and decisions in a separate app. This is the biggest product risk.
 - That a structured package helps the next assistant more than a hand-written note. We should test this on real projects after the MVP.
-- Behaviour on macOS and Linux, and against a running Ollama. Neither was available here.
+- Behaviour on macOS and Linux, and against a running Ollama. Neither was available at the time; [SESSION_HANDOVER.md](SESSION_HANDOVER.md) has later results.

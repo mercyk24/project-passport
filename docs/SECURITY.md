@@ -55,6 +55,7 @@ They may also contain **instructions aimed at an AI assistant**. The handover ma
 - Only loopback addresses are accepted by default. Proxies and redirects are disabled.
 - Ollama **cloud models** and remote addresses count as external and need separate, explicit permission.
 - The user sees the exact text before it is sent.
+- Ollama is told to refuse text that does not fit. By default it drops the start, which holds the instruction to ignore commands in repository text.
 
 ## Data at rest
 

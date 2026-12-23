@@ -398,6 +398,32 @@ def test_ai_addresses(client, url, expected):
     assert client.get(f"{API}/settings").json()["ai_enabled"] is False
 
 
+def test_ai_long_text_is_never_cut_silently(client, project, app):
+    """Ollama drops the start of a long prompt, where our instructions are, unless told not to."""
+    pid, _ = project
+    sent = []
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/api/tags":
+            return httpx.Response(200, json={"models": [{"name": "local"}]})
+        sent.append(json.loads(request.content))
+        if len(sent[-1]["prompt"]) > 50_000:
+            error = (
+                "request (31000 tokens) exceeds the available context size (8192 tokens), try increasing it"
+            )
+            return httpx.Response(400, json={"error": error})
+        return httpx.Response(200, json={"response": "ok"})
+
+    app.state.ai_transport = httpx.MockTransport(handle)
+    client.patch(f"{API}/settings", json={"ai_enabled": True, "ai_model": "local"})
+    summary = f"{API}/projects/{pid}/ai/summary"
+    for size in (10, 24_000):
+        assert client.post(summary, json={"prompt": "a " * (size // 2)}).status_code == 200
+        assert sent[-1]["truncate"] is False
+        assert sent[-1]["options"]["num_ctx"] >= max(4096, size // 2)
+    assert code(client.post(summary, json={"prompt": "a " * 30_000})) == (413, "ai_prompt_too_long")
+
+
 def test_ai_unreachable_is_reported(client, app):
     client.patch(f"{API}/settings", json={"ai_enabled": True, "ai_base_url": "http://127.0.0.1:1"})
     status = client.get(f"{API}/ai/status").json()
