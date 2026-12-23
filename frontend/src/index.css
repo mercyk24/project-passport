@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --background: #f4f6f5;
+  --card: #ffffff;
+  --foreground: #16211f;
+  --muted: #e8edeb;
+  --muted-foreground: #52625e;
+  --border: #d3dcd9;
+  --control: #7d8d89;
+  --primary: #0b6b5a;
+  --primary-foreground: #ffffff;
+  --chart: #00846a;
+  --destructive: #b3261e;
+  --verified: #0b6b5a;
+  --inferred: #855400;
+  --recorded: #1f5fa8;
+  --ai: #7a3fa0;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0f1716;
+  --card: #17201f;
+  --foreground: #e6edeb;
+  --muted: #22302d;
+  --muted-foreground: #a3b4b0;
+  --border: #2d3c39;
+  --control: #71837f;
+  --primary: #5cc4ac;
+  --primary-foreground: #06231d;
+  --chart: #2fa58c;
+  --destructive: #ff9a90;
+  --verified: #5cc4ac;
+  --inferred: #e8b45c;
+  --recorded: #8dbdf5;
+  --ai: #d0a2ee;
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-control: var(--control);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-chart: var(--chart);
+  --color-destructive: var(--destructive);
+  --color-verified: var(--verified);
+  --color-inferred: var(--inferred);
+  --color-recorded: var(--recorded);
+  --color-ai: var(--ai);
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif;
+  --font-mono: "Cascadia Mono", ui-monospace, "SF Mono", Consolas, monospace;
+}
+@layer base {
+  * { border-color: var(--border); }
+  body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); font-size: 0.9375rem; line-height: 1.5; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  button, [role="button"], select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  h1, h2, h3 { text-wrap: balance; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+.markdown { overflow-wrap: anywhere; }
+.markdown h1 { font-size: 1.375rem; font-weight: 600; margin: 0 0 0.75rem; }
+.markdown h2 { font-size: 1.125rem; font-weight: 600; margin: 1.5rem 0 0.5rem; }
+.markdown h3 { font-weight: 600; margin: 1rem 0 0.25rem; }
+.markdown p, .markdown ul, .markdown ol, .markdown blockquote, .markdown pre { margin: 0.5rem 0; }
+.markdown ul { list-style: disc; padding-left: 1.25rem; }
+.markdown ol { list-style: decimal; padding-left: 1.5rem; }
+.markdown blockquote { border-left: 1px solid var(--control); padding-left: 0.75rem; color: var(--muted-foreground); }
+.markdown code { font-family: var(--font-mono); font-size: 0.85em; background: var(--muted); border-radius: 3px; padding: 0.1em 0.3em; }
+.markdown pre { background: var(--muted); padding: 0.75rem; overflow-x: auto; border-radius: 4px; }
+.markdown pre code { padding: 0; }
+.markdown a { color: var(--primary); text-decoration: underline; }
+.markdown table { border-collapse: collapse; }
+.markdown th, .markdown td { border: 1px solid var(--border); padding: 0.25rem 0.5rem; }
