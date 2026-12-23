@@ -57,3 +57,39 @@ def make_repo(tmp_path):
 @pytest.fixture
 def config(tmp_path) -> Config:
     return Config(data_dir=tmp_path / "data")
+
+
+@pytest.fixture
+def app(config):
+    from project_passport.main import create_app
+
+    return create_app(config)
+
+
+@pytest.fixture
+def client(app):
+    from fastapi.testclient import TestClient
+
+    with TestClient(app, base_url="http://localhost:8765") as client:
+        yield client
+
+
+API = "/api/v1"
+
+
+@pytest.fixture
+def project(client, make_repo):
+    """A linked and scanned project. Returns (project id, repository)."""
+    repo = make_repo("shop")
+    repo.write("README.md", "# Shop\n\nSells <b>tea</b>.\n")
+    repo.write(
+        "package.json", '{"name": "shop", "dependencies": {"react": "19"}, "scripts": {"test": "vitest"}}'
+    )
+    repo.write("src/app.ts")
+    repo.write(".env", "TOKEN=planted-secret-1")
+    repo.commit("Add shop token=planted-secret-22")
+    made = client.post(f"{API}/projects", json={"name": "Cửa hàng", "repository_path": str(repo.root)})
+    assert made.status_code == 201, made.text
+    project_id = made.json()["id"]
+    assert client.post(f"{API}/projects/{project_id}/scans").status_code == 201
+    return project_id, repo

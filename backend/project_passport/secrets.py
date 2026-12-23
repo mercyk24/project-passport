@@ -45,7 +45,7 @@ def is_sensitive_path(path: str) -> bool:
 
 
 MASK = "[REDACTED]"
-_SECRET_WORD = (  # noqa: S105 - a pattern, not a password
+_KEYWORDS = (
     r"(?:pass(?:word|wd|phrase)|secret|token|api[_-]?key|access[_-]?key|private[_-]?key|"
     r"client[_-]?secret|auth[_-]?token|credentials?)"
 )
@@ -74,7 +74,7 @@ _PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"(?P<keep>\bBearer\s+)[\w.~+/-]{12,}=*", re.I), r"\g<keep>" + MASK),
     (
         re.compile(
-            rf"(?P<keep>\b[\w.-]{{0,60}}?{_SECRET_WORD}[\w-]{{0,30}}[\"']?\s{{0,5}}[=:]\s{{0,5}})"
+            rf"(?P<keep>\b[\w.-]{{0,60}}?{_KEYWORDS}[\w-]{{0,30}}[\"']?\s{{0,5}}[=:]\s{{0,5}})"
             rf"(?P<quote>[\"'`]?)(?!\[REDACTED\]|\$)(?=[^\s\"'`]*[\d!@#%^&*+/=_-])[^\s\"'`,;]{{6,}}(?P=quote)",
             re.I,
         ),
