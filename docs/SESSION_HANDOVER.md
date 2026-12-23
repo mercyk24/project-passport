@@ -1,6 +1,6 @@
 # Session handover
 
-Last updated: 2026-12-23. Code state: commit `04d4d65` on `master`. Later commits up to this update change documents only.
+Last updated: 2026-12-23. Code state: commit `04d4d65` on `master`. Later commits up to this update change only documents and the CI workflow.
 
 ## Where the project stands
 
@@ -39,7 +39,7 @@ CI on GitHub, for the same commit. The owner reported that the run passed; the s
 |---|---|
 | Backend | Ruff and tests on Windows, macOS and Linux, with Python 3.12 and 3.14 |
 | Frontend | Build, unit tests and browser tests in Chrome on Linux |
-| Docker | Build, start, add and scan a repository |
+| Docker | Build, start, add and scan a repository. An export check was added after this run; its first result is pending |
 
 Earlier the same day, before the scan fixes and not repeated since:
 

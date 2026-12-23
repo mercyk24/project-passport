@@ -54,11 +54,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with: { persist-credentials: false }
-      - name: Build, start and scan this repository
+      - name: Build, start, scan this repository and export a handover
         run: |
           mkdir -p "$RUNNER_TEMP/repos" && cp -r . "$RUNNER_TEMP/repos/self"
           PASSPORT_REPOS="$RUNNER_TEMP/repos" docker compose up --build --wait
           api=http://localhost:8765/api/v1
           curl --fail -H 'Content-Type: application/json' -d '{"name":"self","repository_path":"/repos/self"}' $api/projects
           curl --fail -X POST $api/projects/1/scans
+          curl --fail -o "$RUNNER_TEMP/handover.zip" -H 'Content-Type: application/json' -d '{"format":"zip","language":"vi"}' $api/projects/1/handover/export
+          unzip -o "$RUNNER_TEMP/handover.zip" -d "$RUNNER_TEMP/handover"
+          grep -q 'package.json' "$RUNNER_TEMP/handover/HANDOVER.md"
+          grep -q '"format": "project-passport-context"' "$RUNNER_TEMP/handover/context.json"
           curl --fail http://localhost:8765/ | grep -q '<div id="root">'
