@@ -17,23 +17,23 @@ Last updated: 2026-12-23. A stage is done only when its tests have been run and 
 | 3 | End-to-end and edge-case tests | All pass on Windows |
 | 4 | Security, accessibility and performance review | No known critical or high issue open |
 
-## Next: before publishing 0.1.0
+## Done for 0.1.0
 
-Stage 5 is partly done: the install guide was verified on Windows and the release files are written.
+Stage 5 is done: 0.1.0 was published on 2026-12-23.
 
 | Step | Needs | Done when | Status |
 |---|---|---|---|
 | Use the app on real projects | The owner's repositories | Problems found are fixed or listed in known issues | Done 2026-12-23 on seven repositories; see [SESSION_HANDOVER.md](SESSION_HANDOVER.md#real-project-trial) |
 | Build and run Docker | A machine with Docker, or CI | A mounted repository can be added, scanned and exported | Done 2026-12-23 in CI on commit `922121f` |
-| Run CI | A remote repository and permission to push | Windows, macOS and Linux jobs pass | Done 2026-12-23, most recently on commit `91ccec9` |
+| Run CI | A remote repository and permission to push | Windows, macOS and Linux jobs pass | Done 2026-12-23, most recently on commit `712f502`, the released one |
 | Try AI summaries | Ollama and a local model | A Vietnamese and an English summary are created | Done 2026-12-23 with `gemma3:1b`; see [SESSION_HANDOVER.md](SESSION_HANDOVER.md#ollama-trial) |
 | Prepare the 0.1.0 release files | Nothing | A clean install works; the changelog has a date; release notes are drafted | Done 2026-12-23. Source only, see [DEVELOPMENT_GUIDE.md](DEVELOPMENT_GUIDE.md#build-a-self-contained-package) |
-| Publish 0.1.0 | The owner's permission | The repository is public, tagged `v0.1.0`, with a GitHub release | Not started |
-| Open private vulnerability reports | The published repository | The link in `SECURITY.md` works | Not started |
+| Publish 0.1.0 | The owner's permission | The repository is public, tagged `v0.1.0`, with a GitHub release | Done 2026-12-23 |
+| Open private vulnerability reports | The published repository | The link in `SECURITY.md` works | Done 2026-12-23: reporting is on. No test report was sent |
 
 ## After 0.1.0
 
-In proposed order. None is started.
+This is the next work, in proposed order. None is started.
 
 1. Compare handover packages with hand-written notes, using at least two AI assistants. This tests the main product assumption, so its result may change the order below.
 2. Screen for earlier document versions.

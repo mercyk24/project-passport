@@ -4,7 +4,7 @@ Project Passport opens repositories that may not be trustworthy, so we take secu
 
 ## Reporting a problem
 
-Do not open a public issue. Once this project is published on GitHub, use **Security → Report a vulnerability** in its repository. No private contact exists before then.
+Do not open a public issue. [Report it privately on GitHub](https://github.com/mercyk24/project-passport/security/advisories/new); you need a GitHub account.
 
 Please include the version, your system and the steps to reproduce. Do not include real secrets or private code.
 

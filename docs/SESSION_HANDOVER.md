@@ -1,16 +1,16 @@
 # Session handover
 
-Last updated: 2026-12-23. Code state: commit `91ccec9` on `master`. Later commits up to this update change only documents. The 0.1.0 release is prepared but not tagged or published.
+Last updated: 2026-12-23. Code state: commit `91ccec9` on `master`. Later commits up to this update change only documents.
 
 ## Where the project stands
 
-The MVP (0.1.0) is implemented and works on Windows. All 12 acceptance criteria in the [PRD](PRD.md#acceptance-criteria-and-proof) are met there. It is not released. The code is in a private GitHub repository, `mercyk24/project-passport`; the repository was recreated on 2026-12-23.
+The MVP (0.1.0) is implemented and works on Windows. All 12 acceptance criteria in the [PRD](PRD.md#acceptance-criteria-and-proof) are met there. It was released on 2026-12-23 as `v0.1.0`, commit `712f502`, in the public GitHub repository [mercyk24/project-passport](https://github.com/mercyk24/project-passport).
 
-No code work is in progress. The remaining steps before release all need something from the owner; see [below](#waiting-for-the-owner).
+No code work is in progress. The next step is the first item [after 0.1.0](ROADMAP.md#after-010) in the roadmap.
 
 ## Start here next time
 
-1. Read this page, then [KNOWN_ISSUES.md](KNOWN_ISSUES.md) and the next steps in the [roadmap](ROADMAP.md#next-before-publishing-010).
+1. Read this page, then [KNOWN_ISSUES.md](KNOWN_ISSUES.md) and the next steps in the [roadmap](ROADMAP.md#after-010).
 2. Start the app: `backend/.venv/Scripts/project-passport` (Windows) and open `http://localhost:8765`.
 3. Run the tests before changing anything: see [TESTING.md](TESTING.md).
 
@@ -33,9 +33,7 @@ Full run on 2026-12-23 with the code state above. Windows 11, Git 2.47.1, Node 2
 | Frontend unit tests | 13 passed |
 | Browser tests in Edge | 9 passed |
 
-CI on GitHub, for the same commit. The owner reported that the run passed, as did earlier ones on `922121f` and `fddf500`; the session that wrote this page could not open the private repository's results.
-
-Those runs were on the earlier GitHub repository, so their pages no longer exist. The first run on the recreated one is not recorded yet.
+CI on GitHub passed on the released commit `712f502`, which has the same application code: [run 51369835003](https://github.com/mercyk24/project-passport/actions/runs/51369835003).
 
 | Job | Checks |
 |---|---|
@@ -97,7 +95,7 @@ The reasons are in [DECISIONS.md](DECISIONS.md).
 
 ## Waiting for the owner
 
-- When to make the repository public and release 0.1.0: push, tag `v0.1.0`, then create the GitHub release. If the tag is made on another day, change the date in the changelog.
+- The text of the GitHub release lost its Markdown formatting when it was pasted. It needs pasting again.
 - Permission for each further push.
 - A review of D-016 to D-018 in [DECISIONS.md](DECISIONS.md).
 
