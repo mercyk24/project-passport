@@ -25,7 +25,7 @@ npm run e2e
 | File | Purpose |
 |---|---|
 | `test_untrusted_repo.py` | Hostile repositories: programs in Git config, links, redirected folders, network paths, damage, slow input |
-| `test_scan_and_activity.py` | Scan facts, planted secrets, history compared with Git, redaction |
+| `test_scan_and_activity.py` | Scan facts, file encodings, planted secrets, history compared with Git, redaction |
 | `test_api.py` | Every feature over HTTP, request protection, AI against a fake server, damaged data, migrations |
 | `translations.test.ts` | Key and placeholder parity, missing keys, error codes, untranslated text |
 | `app.test.tsx` | Main interface behaviour, unsafe Markdown |

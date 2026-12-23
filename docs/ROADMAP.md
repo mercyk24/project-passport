@@ -23,7 +23,7 @@ Stage 5 is partly done: the install guide was verified on Windows and the releas
 
 | Step | Needs | Done when | Status |
 |---|---|---|---|
-| Use the app on real projects | The owner's repositories | Problems found are fixed or listed in known issues | Not started |
+| Use the app on real projects | The owner's repositories | Problems found are fixed or listed in known issues | Done 2026-12-23 on seven repositories; see [SESSION_HANDOVER.md](SESSION_HANDOVER.md#real-project-trial) |
 | Build and run Docker | A machine with Docker, or CI | A mounted repository can be added, scanned and exported | Not started |
 | Run CI | A remote repository and permission to push | Windows, macOS and Linux jobs pass | Not started |
 | Try AI summaries | Ollama and a local model | A Vietnamese and an English summary are created | Not started |

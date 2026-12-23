@@ -34,6 +34,8 @@ Three layers, because none is enough alone:
 2. **By content:** known token formats, private-key blocks, passwords in URLs and values assigned to secret-like names are replaced before anything is stored or exported.
 3. **By review:** the user previews the package before download, with the number of redactions.
 
+Patterns work only on correctly decoded text. UTF-16 with a byte order mark is decoded; other text that contains null characters is not used, and the scan shows a warning.
+
 Contributor email addresses are used only to group commits and are never returned or exported.
 
 **Limit:** pattern matching cannot find every secret. The interface must say so.

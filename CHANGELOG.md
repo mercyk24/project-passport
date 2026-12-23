@@ -19,10 +19,20 @@ First MVP. Tested on Windows only; see [known issues](docs/KNOWN_ISSUES.md).
 - Optional AI summaries through Ollama, off by default.
 - Docker files and a CI workflow, not yet run.
 
+### Fixed
+
+Found by using the app on real projects before release:
+
+- Files saved as UTF-16, which Windows PowerShell 5 writes when output is redirected, were stored as unreadable text.
+- C++ projects without C sources had their `.h` files counted as C.
+- xUnit v3, `react-router-dom` and Entity Framework Core were not recognised.
+- README excerpts showed bold markers.
+
 ### Security
 
 - Git runs with settings that stop a repository's own config from starting programs. Commands that cannot be made safe are not used.
 - Links, folders outside the repository and network paths are refused.
 - Files that look like secrets are never opened, and likely secrets in text are hidden before storage and export.
+- Files in an unknown encoding are skipped with a warning, because secrets in wrongly decoded text could be missed.
 - Requests from other websites to the local server are blocked.
 - Ollama cloud models and remote addresses need separate permission.

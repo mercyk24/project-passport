@@ -3,7 +3,7 @@
 import json
 import re
 import tomllib
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from typing import Any
 from xml.etree import ElementTree
 
@@ -52,6 +52,7 @@ _NPM = {
     "fastify": ("Fastify", "framework"), "@nestjs/core": ("NestJS", "framework"), "hono": ("Hono", "framework"),
     "electron": ("Electron", "framework"), "react-native": ("React Native", "framework"),
     "expo": ("Expo", "framework"), "react-router": ("React Router", "library"),
+    "react-router-dom": ("React Router", "library"),
     "@tanstack/react-query": ("TanStack Query", "library"), "i18next": ("i18next", "library"),
     "tailwindcss": ("Tailwind CSS", "library"), "typescript": ("TypeScript", "tool"), "vite": ("Vite", "tool"),
     "webpack": ("webpack", "tool"), "eslint": ("ESLint", "tool"), "prettier": ("Prettier", "tool"),
@@ -79,6 +80,8 @@ _OTHER = {
     "rails": ("Ruby on Rails", "framework"), "rspec": ("RSpec", "testing"), "flutter": ("Flutter", "framework"),
     "spring-boot": ("Spring Boot", "framework"), "junit": ("JUnit", "testing"),
     "Microsoft.NET.Sdk.Web": ("ASP.NET Core", "framework"), "xunit": ("xUnit", "testing"),
+    "xunit.v3": ("xUnit", "testing"),
+    "Microsoft.EntityFrameworkCore": ("Entity Framework Core", "database"),
 }  # fmt: skip
 
 _FILE_TOOLS: tuple[tuple[re.Pattern[str], str, str], ...] = (
@@ -96,12 +99,19 @@ _FILE_TOOLS: tuple[tuple[re.Pattern[str], str, str], ...] = (
 )
 
 
-def language_of(name: str) -> str | None:
-    return LANGUAGES.get(name.rpartition(".")[2].lower()) if "." in name else None
+def language_of(name: str, cpp_headers: bool = False) -> str | None:
+    extension = name.rpartition(".")[2].lower() if "." in name else ""
+    return "C++" if cpp_headers and extension == "h" else LANGUAGES.get(extension)
 
 
 def is_vendored(path: str) -> bool:
     return any(part in VENDORED_DIRS for part in path.lower().split("/")[:-1])
+
+
+def has_cpp_headers(paths: Iterable[str]) -> bool:
+    """C and C++ share the .h extension. Count it as C++ only if there are C++ sources and no C sources."""
+    found = {p.rpartition(".")[2].lower() for p in paths if not is_vendored(p)}
+    return "c" not in found and not found.isdisjoint({"cc", "cpp", "cxx"})
 
 
 def is_test_file(name: str) -> bool:

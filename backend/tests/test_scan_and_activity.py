@@ -226,3 +226,64 @@ def test_redaction_is_fast_on_hostile_text():
     ):
         redact(text)
     assert time.perf_counter() - start < 5
+
+
+@pytest.mark.parametrize("encoding", ["utf-16-le", "utf-16-be"])
+def test_utf16_files_are_read_and_redacted(make_repo, config, encoding):
+    """Windows PowerShell 5 writes UTF-16 when output is redirected into a file."""
+    repo = make_repo()
+    files = {
+        "README.md": "# Từ vựng\n\nỨng dụng học từ. password=planted-secret-9\n",
+        "requirements.txt": "fastapi==0.1\r\n",
+        "package.json": '{"name": "web", "scripts": {"go": "API_KEY=planted-secret-8 run"}}',
+    }
+    for path, text in files.items():
+        repo.write(path).write_bytes(f"\ufeff{text}".encode(encoding))
+    snap = scan(repo.root, config).snapshot
+    assert snap["warnings"] == []
+    assert snap["readme"]["title"] == "Từ vựng"
+    assert snap["readme"]["excerpt"].startswith("Ứng dụng học từ.")
+    assert "FastAPI" in {f["name"] for f in snap["stack"]}
+    text = json.dumps(snap)
+    assert "planted-secret" not in text and "\\u0000" not in text
+
+
+def test_unknown_encoding_is_a_warning_not_a_fact(make_repo, config):
+    repo = make_repo()
+    repo.write("README.md").write_bytes("# Title\n\npassword=planted-secret-7\n".encode("utf-16-le"))
+    snap = scan(repo.root, config).snapshot
+    assert snap["readme"] is None
+    assert snap["warnings"] == [{"code": "file_unreadable", "path": "README.md"}]
+
+
+@pytest.mark.parametrize(
+    ("sources", "expected"), [(["a.cpp"], "C++"), (["a.c"], "C"), (["a.c", "b.cpp"], "C")]
+)
+def test_header_language_follows_the_sources(make_repo, config, sources, expected):
+    repo = make_repo()
+    for path in ("include/a.h", *sources):
+        repo.write(path)
+    snap = scan(repo.root, config).snapshot
+    assert list_level(snap, "include")[0]["language"] == expected
+    assert expected in {x["name"] for x in snap["languages"]}
+    if sources == ["a.cpp"]:
+        assert [x["name"] for x in snap["languages"]] == ["C++"]
+
+
+def test_packages_missed_in_real_projects(make_repo, config):
+    repo = make_repo()
+    repo.write("package.json", '{"dependencies": {"react-router-dom": "7"}}')
+    repo.write(
+        "T.csproj",
+        '<Project><ItemGroup><PackageReference Include="xunit.v3"/>'
+        '<PackageReference Include="Microsoft.EntityFrameworkCore"/></ItemGroup></Project>',
+    )
+    names = {f["name"] for f in scan(repo.root, config).snapshot["stack"]}
+    assert names == {"React Router", "xUnit", "Entity Framework Core"}
+
+
+def test_readme_excerpt_has_no_bold_markers(make_repo, config):
+    repo = make_repo()
+    repo.write("README.md", "# A\n\nFor **Learner** and __Admin__, not `__init__` or 2**3.\n")
+    excerpt = scan(repo.root, config).snapshot["readme"]["excerpt"]
+    assert excerpt == "For Learner and Admin, not `__init__` or 2**3."

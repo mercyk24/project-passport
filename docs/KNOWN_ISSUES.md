@@ -34,10 +34,14 @@ Last updated: 2026-12-23, version 0.1.0. No failing test and no known critical o
 - A scan stops at 50,000 files or 60 seconds, and says so. `PASSPORT_MAX_FILES` changes the first limit.
 - At most 60 manifest files are read, starting with those nearest the root. A scan warning gives the number left out.
 - Maven and Gradle dependencies are recognised only for Spring Boot and JUnit.
+- Files are read as UTF-8, or as UTF-16 if they start with a byte order mark. UTF-16 without one is skipped with a warning.
+- In a project with both C and C++ sources, `.h` files count as C.
+- Documents outside a `docs` folder are listed only if they have a usual name, such as `README` or `CHANGELOG`.
 - Workspace packages are listed, but links between them are not analysed.
 
 **Git activity**
 - Statistics cover the latest 20,000 commits. File changes cover 500 commits and do not follow renames.
+- Contributors are grouped by email address, so a person who commits with two addresses is counted twice.
 
 **Records and documents**
 - Lists show the newest 200 records and say when there are more. Exports include all of them.

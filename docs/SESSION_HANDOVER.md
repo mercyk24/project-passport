@@ -1,12 +1,12 @@
 # Session handover
 
-Last updated: 2026-12-23. Code state: commit `1773137` on `master`. Later commits up to this update change documents only.
+Last updated: 2026-12-23. Code state: the commit "Fix scan problems found on real projects" on `master`.
 
 ## Where the project stands
 
 The MVP (0.1.0) is implemented and works on Windows. All 12 acceptance criteria in the [PRD](PRD.md#acceptance-criteria-and-proof) are met there. It is not released: nothing has been published or pushed, and there is no Git remote.
 
-No code work is in progress.
+No code work is in progress. The remaining steps before release all need something from the owner; see [below](#waiting-for-the-owner).
 
 ## Start here next time
 
@@ -23,17 +23,17 @@ No code work is in progress.
 
 ## Test results
 
-Full run on 2026-12-23 at the commit above. Windows 11, Git 2.47.1, Node 24.15.0, Python 3.14.4.
+Full run on 2026-12-23 with the code state above. Windows 11, Git 2.47.1, Node 24.15.0, Python 3.14.4.
 
 | Check | Result |
 |---|---|
-| Backend tests | 119 passed, 1 skipped |
+| Backend tests | 127 passed, 1 skipped |
 | Ruff lint and format | passed |
 | Frontend type check and build | passed |
 | Frontend unit tests | 13 passed |
 | Browser tests in Edge | 9 passed |
 
-Earlier the same day, not repeated in this run:
+Earlier the same day, before the scan fixes and not repeated since:
 
 | Check | Result |
 |---|---|
@@ -42,6 +42,16 @@ Earlier the same day, not repeated in this run:
 | Scan of 20,000 small files | 2.75 s |
 
 The skipped test needs permission to create symbolic links. The same rule for folders is tested with Windows junctions. The offline criterion is checked by failing the browser tests if any request leaves the machine, not by disconnecting the network.
+
+## Real-project trial
+
+Done on 2026-12-23 with a temporary database. Seven repositories were added, scanned, documented and exported in both languages: JavaScript, React Native with Python, Java, C# with React, two in C++, and a tutorial with only a README.
+
+- No request failed on a repository Git could open. File sizes and times in every scanned folder were the same before and after.
+- Git refused three of the folders because another Windows account owns them. The app reported this correctly on the one that was tried in place. All three were then tested as temporary copies.
+- One project was also checked in the browser: overview, files, Git activity and handover.
+- Problems found are fixed, with tests, or listed in [KNOWN_ISSUES.md](KNOWN_ISSUES.md). The [changelog](../CHANGELOG.md) lists the fixes.
+- Not tried: recording real tasks and decisions over several days of work.
 
 ## Decisions the owner made
 
@@ -53,7 +63,9 @@ The reasons are in [DECISIONS.md](DECISIONS.md).
 
 ## Waiting for the owner
 
-- Where to publish, and permission to push. CI cannot run before that.
+- Where to publish, and permission to push. CI cannot run before that, and CI is also the way to test Docker, macOS and Linux.
+- Ollama with a local model, to try real AI summaries.
+- A review of D-016 and D-017 in [DECISIONS.md](DECISIONS.md).
 
 ## Environment notes
 

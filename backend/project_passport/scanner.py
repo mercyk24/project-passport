@@ -50,6 +50,7 @@ def _readme_summary(text: str) -> dict[str, str | None]:
             in_code ^= fenced
             continue
         paragraph = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", " ".join(block.split()))
+        paragraph = re.sub(r"(?<![\w`*])(\*\*|__)(?=\S)(.+?)(?<=\S)\1(?![\w`*])", r"\2", paragraph[:2000])
         break
     return {
         "title": re.sub(r"[*_`]", "", title.group(1)).strip()[:200] if title else None,
@@ -122,6 +123,7 @@ def scan(root: Path, config: Config) -> ScanResult:
     tests: dict[str, str] = {}
     documents: list[str] = []
     manifests: list[str] = []
+    cpp_headers = d.has_cpp_headers(path for path, _ in files)
     for path, size in files:
         parent, _, name = path.rpartition("/")
         names_by_folder[parent].add(name)
@@ -131,7 +133,7 @@ def scan(root: Path, config: Config) -> ScanResult:
             folders[top][1] += size
         if d.is_vendored(path):
             continue
-        if language := d.language_of(name):
+        if language := d.language_of(name, cpp_headers):
             languages[language][0] += 1
             languages[language][1] += size
         parts = parent.split("/") if parent else []
@@ -274,6 +276,7 @@ def list_level(snapshot: dict[str, Any], folder: str) -> list[dict[str, Any]]:
     folders: Counter[str] = Counter()
     sizes: Counter[str] = Counter()
     entries: list[dict[str, Any]] = []
+    cpp_headers = d.has_cpp_headers(path for path, _ in snapshot.get("files", []))
     for path, size in snapshot.get("files", []):
         if not path.startswith(prefix):
             continue
@@ -283,7 +286,13 @@ def list_level(snapshot: dict[str, Any], folder: str) -> list[dict[str, Any]]:
             sizes[child] += size
         else:
             entries.append(
-                {"name": child, "path": path, "type": "file", "size": size, "language": d.language_of(child)}
+                {
+                    "name": child,
+                    "path": path,
+                    "type": "file",
+                    "size": size,
+                    "language": d.language_of(child, cpp_headers),
+                }
             )
     return [
         {"name": n, "path": prefix + n, "type": "folder", "size": sizes[n], "files": c}

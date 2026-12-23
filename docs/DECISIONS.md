@@ -1,6 +1,6 @@
 # Technical decisions
 
-All decisions date from 2026-12-23. The owner **approved** them the same day.
+All decisions date from 2026-12-23. The owner **approved** D-001 to D-015 the same day.
 
 ## Confirmed by the owner
 
@@ -57,3 +57,13 @@ It provides the focus trap, Escape and an inert background. A library for this w
 
 ### D-015: The app does not serve interactive API docs
 FastAPI's page loads scripts from another server. The OpenAPI schema itself is available at `/api/v1/openapi.json`.
+
+## Added after the first approval
+
+These were made while fixing problems found on real projects. The owner has not reviewed them yet.
+
+### D-016: Skip text in an unknown encoding
+Only UTF-8 and marked UTF-16 are read. Guessing other encodings could produce text in which secrets are not recognised. The cost is a missing README or manifest, which the scan reports.
+
+### D-017: Decide the language of `.h` files per project
+They count as C++ only if the project has C++ sources and no C sources. Looking inside each header would mean opening source files, which the scanner does not do.

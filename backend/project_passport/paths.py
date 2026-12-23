@@ -1,5 +1,6 @@
 """Path rules. Everything that touches a repository goes through RepoFiles."""
 
+import codecs
 import os
 import re
 import stat
@@ -131,4 +132,11 @@ class RepoFiles:
         if not path.is_relative_to(self.root):
             raise AppError("path_not_allowed", 403)
         with path.open("rb") as handle:
-            return handle.read(limit).decode("utf-8-sig", errors="replace")
+            data = handle.read(limit)
+        # Windows PowerShell 5 writes UTF-16 when output is redirected into a file.
+        utf16 = data.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE))
+        text = data.decode("utf-16" if utf16 else "utf-8-sig", errors="replace")
+        if "\0" in text:
+            # Wrongly decoded text would hide secrets from the redaction patterns.
+            raise OSError("not a text file in a known encoding")
+        return text
